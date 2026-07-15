@@ -1,16 +1,21 @@
-const botonTema = document.querySelector('#cambiartema');
-const temaGuardado = localStorage.getItem('tema-bootstrap') ||"light";
+﻿document.addEventListener('DOMContentLoaded', () => {
+  const botonTema = document.querySelector('#cambiartema');
+  if (!botonTema) return;
 
-document.documentElement.setAttribute('data-bs-theme', temaGuardado);
+  const temaGuardado = localStorage.getItem('tema-bootstrap') || 'light';
+  document.documentElement.setAttribute('data-bs-theme', temaGuardado);
+  actualizarTexto(botonTema);
 
-botonTema.addEventListener('click', () => {
+  botonTema.addEventListener('click', () => {
     const temaActual = document.documentElement.getAttribute('data-bs-theme');
     const nuevoTema = temaActual === 'light' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-bs-theme', nuevoTema);
     localStorage.setItem('tema-bootstrap', nuevoTema);
+    actualizarTexto(botonTema);
+  });
 });
 
-function actualizarTexto(){
-    const tema = document.documentElement.getAttribute('data-bs-theme');
-    botonTema.textContent = tema === 'light' ? 'Modo oscuro' : 'Modo claro';
+function actualizarTexto(boton) {
+  const tema = document.documentElement.getAttribute('data-bs-theme');
+  boton.textContent = tema === 'light' ? 'Modo oscuro' : 'Modo claro';
 }
